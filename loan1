@@ -1,0 +1,38 @@
+package libraryloan;
+
+import java.util.ArrayList;
+
+public class Loan  {
+
+	public static int totalFineCents(ArrayList<Integer>days) {
+		int sum=0;
+		for(int i=0;i<days.size();i++) {
+			int day=days.get(i);
+			if(day>=0&&day<=2) { sum+=0;
+			}
+			else if(day>=3&&day<=7) {
+				int nday=day-2;
+				sum+=nday*50;
+				
+			}
+			else if(day>7) {
+			int nday=day-7;
+			sum+=(5*50)+nday*100;
+			
+			}
+			
+		}
+		return sum;
+	}
+	public static void main(String[] args) {
+		ArrayList<Integer> days=new ArrayList();
+		days.add(0);
+		days.add(2);
+		days.add(3);
+		days.add(7);
+		days.add(9);
+		
+	System.out.print("total fine cents is"+totalFineCents(days));
+	}
+
+}
